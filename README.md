@@ -16,7 +16,7 @@ license (see [Licensing](#licensing)). Flagship upstream instance:
 | --- | --- | --- |
 | `apps/server-ts` | CollabVM backend server in TypeScript (with Rust modules in `cvm-rs`). The current, actively used server. Drop-in replacement for the old C++ 1.2.11 server. | [computernewb/collabvm-1.2.ts](https://github.com/computernewb/collabvm-1.2.ts) |
 | `apps/webapp` | The public web frontend / viewer for the TypeScript server. | [computernewb/collab-vm-1.2-webapp](https://github.com/computernewb/collab-vm-1.2-webapp) |
-| `apps/webapp-agents` | Webapp variant with MS Agent chat characters (`agentchat/`). | [computernewb/collab-vm-1.2-webapp-agents](https://github.com/computernewb/collab-vm-1.2-webapp-agents) |
+| `apps/webapp-agents` | Webapp variant (agents branch). | [computernewb/collab-vm-1.2-webapp-agents](https://github.com/computernewb/collab-vm-1.2-webapp-agents) |
 | `apps/auth-server` | CollabVM authentication server (C#). | [collabvm/CollabVMAuthServer](https://git.computernewb.com/collabvm/CollabVMAuthServer) (Forgejo) |
 | `apps/auth-home` | Home of the CollabVM Auth Server and its webapp. | [collabvm/auth](https://git.computernewb.com/collabvm/auth) (Forgejo) |
 | `apps/auth-admin-panel` | Admin panel for the auth server. | [collabvm/collabvm-auth-admin-panel](https://git.computernewb.com/collabvm/collabvm-auth-admin-panel) (Forgejo) |

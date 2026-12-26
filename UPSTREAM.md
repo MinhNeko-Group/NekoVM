@@ -47,7 +47,7 @@ Pinned submodules inside the components above:
 | [collabvm/auth](https://git.computernewb.com/collabvm/auth) | `apps/auth-home` | `main` | `416d287cc34c9bf0e6eef5157c113c5a61db8f22` |
 | [collabvm/collabvm-auth-admin-panel](https://git.computernewb.com/collabvm/collabvm-auth-admin-panel) | `apps/auth-admin-panel` | `master` | `a33ac40820114184e36a49535d800de400ef3028` |
 | [computernewb/collabvm95](https://git.computernewb.com/computernewb/collabvm95) | `apps/collabvm95` | `master` | `82b320d4edd2923e8bb283e0c449a4dc58de2429` |
-| [computernewb/MSAgent-Chat](https://git.computernewb.com/computernewb/MSAgent-Chat) | `apps/webapp-agents/agentchat` | `master` | `8d2aa6590a53b2506fde6eb4e85506c2f4b935c7` (the commit `collab-vm-1.2-webapp-agents` pins) |
+| [computernewb/MSAgent-Chat](https://git.computernewb.com/computernewb/MSAgent-Chat) | — **not vendored** (removed on request; the agents webapp still references it as a submodule upstream) | `master` | `8d2aa6590a53b2506fde6eb4e85506c2f4b935c7` |
 | [collabvm/cvm12-rs](https://git.computernewb.com/collabvm/cvm12-rs) | `experimental/cvm12-rs` | `main` | `0bb73e1194c6016307d1d865569ed901f10a06c0` |
 | [collabvm/cvm1.2-csharp](https://git.computernewb.com/collabvm/cvm1.2-csharp) | `experimental/cvm1.2-csharp` | `master` | `aaadacf0a21db1da4c23d4546a240c04eeef510e` |
 | [collabvm/socketcomputer](https://git.computernewb.com/collabvm/socketcomputer) | `experimental/socketcomputer` | `main` | `86f4eee5859db1101a2e193f97886b25aac439bb` |
