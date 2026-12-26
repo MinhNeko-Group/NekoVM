@@ -1,0 +1,12 @@
+node_modules/
+**/dist
+/package-lock.json
+# why don't you put this in the webapp/ project root?
+/.parcel-cache
+# nvm it does now ok
+/webapp/.parcel-cache
+
+/jpeg-rs/target
+/jpeg-rs/index.node
+
+/.yarn/**

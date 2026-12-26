@@ -1,0 +1,6 @@
+[Kestrel.Endpoints.Http]
+Url = "http://127.0.0.1:6004"
+
+[HTTP]
+Proxying = true
+ProxyAllowedIPs = ["127.0.0.1"]

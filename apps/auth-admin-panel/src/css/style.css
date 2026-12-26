@@ -1,0 +1,7 @@
+#adminView, #adminLoginForm, #navbarNav {
+    display: none;
+}
+
+.paginationControl {
+    display: flex;
+}

@@ -1,0 +1,22 @@
+.parcel-cache/
+**/.yarn/
+**/node_modules/
+config.toml
+media.toml
+media/
+
+# for now
+cvmts/attic
+
+/dist
+**/dist/
+
+# Guac-rs
+cvm-rs/target
+cvm-rs/index.node
+
+# geolite shit
+**/geoip/
+
+# staff audit log
+audit.log

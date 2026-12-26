@@ -1,0 +1,50 @@
+//! VM-specific protocol stuff.
+
+edition = "2023";
+
+package collabvm.protocol.vm;
+option csharp_namespace = "CollabVM.Protocol.VM";
+
+/// A chat message.
+message ChatMessage {
+	string username = 1;
+	string message_content = 2;
+}
+
+/// A chat message from the server itself.
+message SystemChatMessage {
+	string message_content = 1;
+}
+
+message ChatHistory {
+	repeated ChatMessage message_history = 1;
+}
+
+enum TurnState {
+	/// The turn queue is active.
+	ACTIVE = 0;
+
+	/// The turn queue has been paused.
+	PAUSED = 1;
+
+	/// Paused because there is only one user in the queue.
+	/// If another user takes a turn, the queue will re-start
+	/// automatically and switch back to ACTIVE.
+	PAUSED_SOLE_USER = 2;
+
+	/// Paused because an admin is taking an indefinite turn.
+	PAUSED_ADMIN = 3;
+}
+
+message TurnQueue {
+	TurnState turn_state = 1;
+
+	/// The queue of users in the turn queue. Index 0 is the user who is currently taking their turn.
+	repeated string queue = 2;
+
+	/// Time in MS for when the next turn will be 
+	uint32 next_turn_time_ms = 3;
+
+	/// Time in milliseconds for when your position
+	uint32 turn_queue_time_ms = 4;
+}

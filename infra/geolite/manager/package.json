@@ -1,0 +1,30 @@
+{
+  "name": "@computernewb/geolite-manager",
+  "version": "1.0.0",
+  "description": "Small library to automatically download and update MaxMind GeoLite2 and provide readers",
+  "author": {
+    "name": "Elijah R/Computernewb",
+    "email": "elijah@elijahr.dev"
+  },
+  "license": "MIT",
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "./dist",
+    "./README.md",
+    "../LICENSE"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "execa": "^10.0.0",
+    "maxmind": "^5.0.6",
+    "pino": "^10.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "typescript": "^6.0.3"
+  }
+}

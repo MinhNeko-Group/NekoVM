@@ -1,0 +1,48 @@
+{
+  "name": "@computernewb/nodejs-rfb",
+  "version": "0.4.5",
+  "description": "Pure nodejs VNC (RFC 6143 / RFB Protocol) client, based on vnc-rfb-client",
+  "author": "Filipe Calaça Barbosa, ayunami2000, dither, modeco80",
+  "license": "MIT",
+  "exports": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "parcel build src/index.ts --target node --target types"
+  },
+  "files": [
+    "./dist",
+    "README.md",
+    "README.fork.md",
+    "LICENSE"
+  ],
+  "targets": {
+    "types": {},
+    "node": {
+      "context": "node",
+      "isLibrary": true,
+      "outputFormat": "esmodule"
+    }
+  },
+  "dependencies": {
+    "des.js": "^1.1.0",
+    "js-md4": "^0.3.2"
+  },
+  "devDependencies": {
+    "@parcel/packager-ts": "^2.15.2",
+    "@parcel/transformer-typescript-types": "^2.15.2",
+    "@types/node": "^20.12.7",
+    "parcel": "^2.15.2",
+    "prettier": "^3.2.5",
+    "typescript": ">=3.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/computernewb/nodejs-rfb.git"
+  },
+  "bugs": {
+    "url": "https://github.com/computernewb/nodejs-rfb/issues"
+  },
+  "homepage": "https://github.com/computernewb/nodejs-rfb#readme",
+  "packageManager": "yarn@4.1.1"
+}

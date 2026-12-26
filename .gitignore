@@ -1,0 +1,33 @@
+# Dependencies / build output (each component also carries its own rules)
+node_modules/
+dist/
+build/
+target/
+bin/
+obj/
+out/
+*.o
+*.so
+*.dll
+*.exe
+
+# Local config (use the *.example.* files instead)
+config.toml
+config.json
+config.local.*
+*.local.toml
+*.local.json
+
+# Logs / temp
+*.log
+*.tmp
+.tmp/
+temp/
+tmp/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

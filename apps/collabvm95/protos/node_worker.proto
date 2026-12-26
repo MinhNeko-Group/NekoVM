@@ -1,0 +1,147 @@
+syntax = "proto3";
+
+package collabvm.nodeworker;
+
+option csharp_namespace = "Computernewb.CollabVM.Common.Rpc.NodeWorker";
+
+// Node (main process) hosts this service. Workers connect to it.
+service NodeWorkerService {
+  // Single long-lived session. Worker sends status/frames/logs; node sends config/control.
+  rpc Session(stream WorkerToNode) returns (stream NodeToWorker);
+}
+
+message WorkerToNode {
+  oneof payload {
+    WorkerHello hello = 1;
+    VmStatus status = 2;
+    FrameUpdate frame = 3;
+    LogLine log = 4;
+    Heartbeat heartbeat = 5;
+    AudioFrame audio_frame = 6;
+  }
+}
+
+message NodeToWorker {
+  oneof payload {
+    NodeHello hello = 1;
+    ControlCommand control = 2;
+    Ping ping = 3;
+  }
+}
+
+message WorkerHello {
+  string worker_id = 1;
+  string vm_id = 2;
+  string version = 3;
+  string token = 4; // user VM auth token
+}
+
+message NodeHello {
+  VmConfig config = 1;
+}
+
+message VmConfig {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string owner = 4;
+  string vnc_endpoint = 5;
+  string hypervisor = 6;
+  string qemu_path = 7;
+  repeated string qemu_args = 8;
+  uint32 turn_time_seconds = 9;
+  bool audio_enabled = 10;
+}
+
+message VmStatus {
+  string vm_id = 1;
+  string state = 2;   // e.g. "starting", "running", "error", "exited"
+  string detail = 3;
+}
+
+message FrameUpdate {
+  string vm_id = 1;
+  FrameCodec codec = 2;
+  Rect rect = 3;
+  DisplaySize size = 4; // set when full frame or on resize
+  bytes payload = 5;    // encoded frame payload
+  bool is_full_frame = 6;
+}
+
+enum FrameCodec {
+  FRAME_CODEC_UNSPECIFIED = 0;
+  FRAME_CODEC_PNG = 1;
+  FRAME_CODEC_JPEG = 2;
+  FRAME_CODEC_H264 = 3;
+}
+
+message Rect {
+  uint32 x = 1;
+  uint32 y = 2;
+  uint32 width = 3;
+  uint32 height = 4;
+}
+
+message DisplaySize {
+  uint32 width = 1;
+  uint32 height = 2;
+}
+
+message ControlCommand {
+  string vm_id = 1;
+  oneof command {
+    Reset reset = 2;
+    Reboot reboot = 3;
+    Shutdown shutdown = 4;
+    KeyboardEvent key = 5;
+    MouseEvent mouse = 6;
+  }
+}
+
+message Reset {}
+message Reboot {}
+message Shutdown {}
+
+message KeyboardEvent {
+  uint32 keysym = 1;
+  bool pressed = 2;
+}
+
+message MouseEvent {
+  int32 x = 1;
+  int32 y = 2;
+  uint32 buttons = 3;
+}
+
+message LogLine {
+  string vm_id = 1;
+  string line = 2;
+  LogLevel level = 3;
+}
+
+enum LogLevel {
+  LOG_LEVEL_UNSPECIFIED = 0;
+  LOG_LEVEL_INFO = 1;
+  LOG_LEVEL_WARN = 2;
+  LOG_LEVEL_ERROR = 3;
+}
+
+message Heartbeat {
+  string vm_id = 1;
+  uint64 unix_ms = 2;
+}
+
+message Ping {
+  uint64 unix_ms = 1;
+}
+
+message AudioFrame {
+  string vm_id = 1;
+  AudioCodec codec = 2;
+  bytes payload = 3;
+}
+
+enum AudioCodec {
+  AUDIO_CODEC_UNSPECIFIED = 0;
+  AUDIO_CODEC_OPUS = 1;
+}

@@ -1,0 +1,6 @@
+<Solution>
+	<Project Path="Computernewb.CollabVM.Common/Computernewb.CollabVM.Common.csproj" />
+	<Project Path="Computernewb.CollabVM.NodeWorker/Computernewb.CollabVM.NodeWorker.csproj" />
+	<Project Path="Computernewb.CollabVM.Server.Tests/Computernewb.CollabVM.Server.Tests.csproj" />
+	<Project Path="Computernewb.CollabVM.Server/Computernewb.CollabVM.Server.csproj" />
+</Solution>

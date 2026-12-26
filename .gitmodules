@@ -1,0 +1,18 @@
+[submodule "apps/server-ts/collab-vm-1.2-binary-protocol"]
+	path = apps/server-ts/collab-vm-1.2-binary-protocol
+	url = https://github.com/computernewb/collab-vm-1.2-binary-protocol
+[submodule "apps/webapp/collab-vm-1.2-binary-protocol"]
+	path = apps/webapp/collab-vm-1.2-binary-protocol
+	url = https://github.com/computernewb/collab-vm-1.2-binary-protocol
+[submodule "apps/webapp-agents/collab-vm-1.2-binary-protocol"]
+	path = apps/webapp-agents/collab-vm-1.2-binary-protocol
+	url = https://github.com/computernewb/collab-vm-1.2-binary-protocol
+[submodule "libs/collabvm-core/third_party/expected"]
+	path = libs/collabvm-core/third_party/expected
+	url = https://github.com/TartanLlama/expected
+[submodule "legacy/server-cpp-1.2.11/vendor/sqlite_orm"]
+	path = legacy/server-cpp-1.2.11/vendor/sqlite_orm
+	url = https://github.com/fnc12/sqlite_orm
+[submodule "libs/jpeg-turbo/deps/libjpeg-turbo"]
+	path = libs/jpeg-turbo/deps/libjpeg-turbo
+	url = https://github.com/libjpeg-turbo/libjpeg-turbo

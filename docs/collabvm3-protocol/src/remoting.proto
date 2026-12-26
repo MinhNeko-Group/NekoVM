@@ -1,0 +1,145 @@
+//! Remoting. Mostly from CrustTest, modified to be better.
+
+edition = "2023";
+package collabvm.protocol.remoting;
+option csharp_namespace = "CollabVM.Protocol.Remoting";
+
+enum DisplayFormat {
+	/// The server will not send any display updates.
+	NONE = 0;
+	/// Legacy JPEG rectangles. Slow, bad, and a total bandwidth waste.
+	/// Assumed to be the default for all clients.
+	LEGACY_UGLY_BAD_UGLY_JPEG = 1;
+
+	/// H.264 video stream. 
+	STREAM_H264 = 2;
+
+	// STREAM_HEVC? Not implementing right now
+	// maybe once we have webtransport...
+}
+
+message KeyboardLEDState {
+	bool scroll_lock = 1;
+	bool num_lock = 2;
+	bool caps_lock = 3;
+}
+
+/// a remoting client message
+message RemotingClientMessage {
+  message KeyMessage { // stable
+    sint32 keysym = 1;
+    bool pressed = 2;
+  }
+
+  message MouseMessage {
+    uint32 mouse_x = 1;
+    uint32 mouse_y = 2;
+    uint32 buttons = 3; // :(
+  }
+
+  /// Used by the client to select a preferred format for the display.
+  /// Display updates are not sent until a format has been selected; however
+  /// selecting one is required within 10 seconds, outside of view mode.
+  message SelectFormat {
+	DisplayFormat selected_format = 1;
+  }
+
+  oneof OneOf {
+    KeyMessage key = 1;
+    MouseMessage mouse = 2;
+
+	SelectFormat display_select_format = 3;
+	bool enable_audio = 4;
+  }
+}
+
+
+/// A remoting server message
+message RemotingServerMessage {
+
+  message DisplaySize {
+    uint32 width = 1;
+    uint32 height = 2;
+  }
+
+  message DisplaySupportedFormats {
+	/// Supported formats. The client is free to select a format from this list.
+	repeated DisplayFormat supported_formats = 1;
+  }
+
+/* Cursor handling; Currently not used
+  message Cursor {
+    message Move {
+      uint32 cursorX = 1;
+      uint32 cursorY = 2;
+    }
+
+    message Update {
+        uint32 cursorW = 1;
+        uint32 cursorH = 2;
+        bytes cursorImage = 3; // RGBA8888 image of the cursor, possibly zlib packed
+    }
+
+	oneof Kind {
+		Move move = 1;
+		Update update = 2;
+	}
+  }
+  */
+
+  message Update_LegacyBadUglyRect {
+	message Rect {
+		uint32 x = 1;
+		uint32 y = 2;
+		bytes data = 3; // JPEG encoded rect data
+	}
+
+	repeated Rect rects = 1;
+  }
+
+  message Update_Stream {
+	enum FrameType {
+		/// A key frame.
+		KEY = 0;
+
+		/// A inter (P in h264) frame.
+		INTER = 1;
+	}
+
+	FrameType type = 1;
+	bytes data = 2; // Loosely wrapped data stream; based on DisplayFormat selected by the client.
+  }
+
+  message Audio {
+	message Format {
+		uint32 sampleRate = 1;
+		uint32 nrChannels = 2;
+	}
+
+	message Data {
+		bytes data = 1; // Opus data stream
+	}
+  }
+
+  oneof OneOf {
+	DisplaySize display_size = 1;
+
+	/// Legacy JPEG based rectangles. Slow and bad
+	Update_LegacyBadUglyRect update_legacy_jpeg = 2;
+
+	/// Stream-based update
+	Update_Stream update_stream = 3;
+
+	// 4..5 resvd. for Cursor
+	// Cursor.Move cursor_move = 4;
+	// Cursor.Update cursor_update = 5;
+
+
+	// 5..10 reserved for audio messages
+	//Audio.Format audioFormat = 5;
+	Audio.Data audioData = 6;
+
+	// 10 ... reserved for future expansion
+	KeyboardLEDState keyboard_led_state = 10;
+  }
+}

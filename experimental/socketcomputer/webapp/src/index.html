@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>socket.io makes computers</title>
+	<!-- not anymore it doesn't -->
+    <link rel="stylesheet" href="css/main.css" />
+    <meta name="viewport" content="width=device-width, user-scalable=no">
+	<script type="module" src="index.ts"></script>
+  </head>
+  <body>
+    <p style="text-align: center; font-size: 12px; color: #999;">Click the screen to request a turn and control the computer!</p>
+	
+    <div id="xp-window">
+
+		<canvas id="xp-canvas" width="800" height="600" tabindex="-1"></canvas>
+
+<!-- maybe for nostalgia i can unfuck this but I don't care to
+      <div class="xp-image">
+		<canvas id="xp-canvas" width="800" height="600"></canvas>
+      </div>
+	-->	
+    </div>
+    <div style="height: 15px;" class="turn-timer"></div>
+    <div class="user-count-wrapper">
+      <span class="user-count">
+        Users logged in: <span id="count" class="count"></span>
+      </span>
+    </div>
+
+    <p style="margin-top: 30px; text-align: center; font-size: 11px; color: #999;">
+      To avoid misusage, we re-snapshot the computer every 15 minutes! <a href="https://git.computernewb.com/collabvm/socketcomputer">[Source code]</a>
+    </p>
+
+	<center><a href="https://computernewb.com/collab-vm">For more VMs check out CollabVM!</a></center>
+
+    
+	<center><iframe src="https://xat.com/embed/chat.php#id=213019806&gn=computernewb" width="650" height="486" frameborder="0" scrolling="no"></iframe><br><small><a target="_BLANK" href="https://xat.com/web_gear/chat/embed.php?id=213019806&GroupName=computernewb">Get computernewb chat group</a> | <a target="_BLANK" href="https://xat.com/computernewb"> Go to computernewb website</a></small><br></center>
+
+
+    <p style="margin-top: 30px; text-align: center; font-size: 11px; color: #666;"><small>Not</small> Powered by <a href="http://socket.io">Socket.IO (Don't use this!!)</a></p>
+ 
+  </body>
+</html>

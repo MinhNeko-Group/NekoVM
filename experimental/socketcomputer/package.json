@@ -1,0 +1,28 @@
+{
+    "name": "socketcomputer-repo",
+    "workspaces": [
+        "shared",
+        "jpeg-rs",
+        "backend",
+        "webapp"
+    ],
+    "scripts": {
+        "build": "yarn build:service && yarn build:frontend",
+        "build:service": "npm -w shared run build && npm -w backend run build",
+        "build:frontend": "npm -w shared run build && npm -w webapp run build"
+    },
+    "dependencies": {
+        "pino": "^9.3.1"
+    },
+    "devDependencies": {
+        "@parcel/packager-ts": "2.12.0",
+        "@parcel/transformer-sass": "^2.12.0",
+        "@parcel/transformer-typescript-types": "2.12.0",
+        "@types/node": "^20.12.2",
+        "parcel": "^2.12.0",
+        "prettier": "^3.2.5",
+        "stream-http": "^3.1.0",
+        "typescript": "^5.4.3"
+    },
+    "packageManager": "yarn@4.3.1"
+}

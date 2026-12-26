@@ -1,0 +1,171 @@
+<!DOCTYPE HTML>
+<html data-bs-theme="dark">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>CollabVM Authentication Admin Panel</title>
+        <link rel="stylesheet" href="../css/style.css"/>
+        <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css"/>
+        <script src="https://kit.fontawesome.com/7add23c1ae.js" crossorigin="anonymous"></script>
+        <link rel="icon" href="../../assets/favicon.ico"/>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">CollabVM Admin Panel</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                  </button>
+                  <div class="collapse navbar-collapse" id="navbarNav" style="display:none!important">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="usersNavLink">Users</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="botsNavLink">Bots</a>
+                        </li>
+                    </ul>
+                    <div class="navbar-text dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="accountDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-user"></i> <span id="accountDropdownUsername"></span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="accountDropdownMenuLink">
+                            <a class="dropdown-item" href="#" id="accountLogoutButton">Logout</a>
+                        </div>
+                    </div>
+                  </div>
+            </div>
+        </nav>
+        <div class="container-sm" id="loginView">
+            <div class="row justify-content-center">
+                <div class="col-6">
+                    <p id="loadingText">Loading...</p>
+                    <form id="adminLoginForm">
+                        <label for="loginUsername" class="form-label">Username</label>
+                        <input type="text" class="form-control" id="loginUsername" name="username" required/>
+                        <label for="loginPassword" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="loginPassword" name="password" required/>
+                        <div id="loginCaptcha"></div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid" id="adminView">
+            <div id="usersView">
+                <h1>Users</h1>
+                <form id="searchUsersForm">
+                    <div class="input-group">
+                        <span class="input-group-text">Filter Username</span>
+                        <input type="text" class="form-control" id="usernameFilter" name="username"/>
+                        <span class="input-group-text">Sort By</span>
+                        <select class="form-select" id="userSortBy" name="sortBy" required>
+                            <option value="id">ID</option>
+                            <option value="username">Username</option>
+                            <option value="email">Email</option>
+                            <option value="date_of_birth">Date of Birth</option>
+                            <option value="cvm_rank">Rank</option>
+                            <option value="banned">Banned</option>
+                            <option value="created">Created At</option>
+                        </select>
+                        <div class="input-group-text">
+                            <input class="form-check-input" type="checkbox" value="" id="userSortDescending">&nbsp;
+                            <label class="form-check-label">Descending?</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </div>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Rank</th>
+                                <th>Banned?</th>
+                                <th>Ban Reason</th>
+                                <th>Date of Birth</th>
+                                <th>Created At</th>
+                                <th>Registration IP</th>
+                                <th>Developer?</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                    <div class="row">
+                        <div class="col-4 paginationControl">
+                            <span class="input-group me-2">
+                                <span class="input-group-text">Page</span>
+                                <input type="number" class="form-control" id="usersPage" name="page" value="1" min="1" max="1" required/>
+                                <span class="input-group-text">of&nbsp;<span id="usersPageCount">1</span></span>
+                                <button type="submit" class="btn btn-primary">Go</button>
+                            </span>
+                            <span class="input-group">
+                                <button type="button" class="btn btn-primary" id="usersPrevPage">Previous</button>
+                                <button type="button" class="btn btn-primary" id="usersNextPage">Next</button>
+                            </span>
+                        </div>
+                        <div class="col-6"><!-- yeah this is lazy whatever --></div>
+                        <div class="col-2">
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="usersPerPage" name="perPage" value="10" min="1" required/>
+                                <span class="input-group-text">Per Page</span>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div id="botsView">
+                <h1>Bots</h1>
+                <form id="searchBotsForm">
+                    <div class="input-group">
+                        <span class="input-group-text">Owner</span>
+                        <input type="text" class="form-control" id="searchBotsOwner" name="owner"/>
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </div>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Rank</th>
+                                <th>Owner</th>
+                                <th>Created At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="botsTableBody"></tbody>
+                    </table>
+                    <div class="row">
+                        <div class="col-3 paginationControl">
+                            <span class="input-group me-2">
+                                <span class="input-group-text">Page</span>
+                                <input type="number" class="form-control" id="botsPage" name="page" value="1" min="1" max="1" required/>
+                                <span class="input-group-text">of&nbsp;<span id="botsPageCount">1</span></span>
+                                <button type="submit" class="btn btn-primary">Go</button>
+                            </span>
+                            <span class="input-group">
+                                <button type="button" class="btn btn-primary" id="botsPrevPage">Previous</button>
+                                <button type="button" class="btn btn-primary" id="botsNextPage">Next</button>
+                            </span>
+                        </div>
+                        <div class="col-7"><!-- yeah this is lazy whatever --></div>
+                        <div class="col-2">
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="botsPerPage" name="perPage" value="10" min="1" required/>
+                                <span class="input-group-text">Per Page</span>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <h2>Create Bot</h2>
+                <form id="createBotForm">
+                    <div class="input-group">
+                        <span class="input-group-text">Username</span>
+                        <input type="text" class="form-control" id="createBotUsername" name="username" required maxlength="20"/>
+                        <button type="submit" class="btn btn-primary">Create</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <script src="https://js.hcaptcha.com/1/api.js"></script>
+        <script type="module" src="../ts/main.ts" type="application/javascript"></script>
+    </body>
+</html>

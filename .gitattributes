@@ -1,0 +1,21 @@
+# Normalize text files to LF on commit; keep binaries as-is.
+* text=auto eol=lf
+
+# Binary assets shipped upstream — never normalize these.
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.otf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.wasm binary
+*.acs binary
+*.ACS binary
+*.acs binary
+*.zip binary
+*.gz binary
+*.xz binary
+*.7z binary

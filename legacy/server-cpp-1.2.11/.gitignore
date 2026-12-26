@@ -1,0 +1,9 @@
+# Ignore the binaries and library roots for Windows
+/**/bin/
+/**/obj/
+/**/cvmlib/
+/**/cvmlib32/
+
+# Ignore the http binary dir, sometimes it gets left in the source root
+http/
+

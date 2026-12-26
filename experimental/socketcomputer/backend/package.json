@@ -1,0 +1,30 @@
+{
+  "name": "@socketcomputer/backend",
+  "version": "1.0.0",
+  "description": "socket 2.0 backend",
+  "type": "module",
+  "scripts": {
+    "build": "parcel build src/index.ts --target node"
+  },
+  "author": "modeco80",
+  "license": "MIT",
+  "targets": {
+    "node": {
+      "context": "node",
+      "outputFormat": "esmodule"
+    }
+  },
+  "dependencies": {
+    "@computernewb/nodejs-rfb": "^0.3.0",
+    "@computernewb/superqemu": "^0.3.0",
+    "@fastify/websocket": "^10.0.1",
+    "@socketcomputer/jpeg-rs": "*",
+    "@socketcomputer/shared": "*",
+    "fastify": "^4.26.2",
+    "mnemonist": "^0.39.8"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.10",
+    "parcel": "^2.12.0"
+  }
+}

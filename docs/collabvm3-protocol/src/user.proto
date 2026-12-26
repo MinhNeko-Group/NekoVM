@@ -1,0 +1,29 @@
+//! User protos.
+edition = "2023";
+package collabvm.protocol.user;
+option csharp_namespace = "CollabVM.Protocol.User";
+
+// Used anywhere we want to reference a user.
+message UserReference {
+	// Currently used always.
+	string username = 1;
+
+	/// The user's rank
+	uint32 rank = 2;
+
+	/// The user's ISO 3166-1 country code.
+	string country = 3;
+}
+
+/// The user list.
+message UserList {
+	repeated UserReference users = 1;
+}
+
+message UserJoined {
+	UserReference user = 1;
+}
+
+message UserLeft {
+	string username = 1;
+}

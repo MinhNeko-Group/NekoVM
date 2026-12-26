@@ -1,0 +1,65 @@
+include "/etc/nftables.d/vpn/vpn_windscribe.nft"
+include "/etc/nftables.d/vpn/vpn_actmobile.nft"
+include "/etc/nftables.d/vpn/vpn_proton.nft"
+include "/etc/nftables.d/vpn/vpn_vpngate.nft"
+include "/etc/nftables.d/vpn/vpn_psiphon.nft"
+include "/etc/nftables.d/vpn/vpn_rusvpn.nft"
+include "/etc/nftables.d/vpn/vpn_urbanvpn.nft"
+include "/etc/nftables.d/vpn/vpn_tor.nft"
+include "/etc/nftables.d/vpn/vpn_browsec.nft"
+include "/etc/nftables.d/vpn/vpn_hola.nft"
+include "/etc/nftables.d/vpn/vpn_freevpn.nft"
+include "/etc/nftables.d/remote/remote_dwservice.nft"
+include "/etc/nftables.d/remote/remote_teamviewer.nft"
+include "/etc/nftables.d/remote/remote_rustdesk.nft"
+include "/etc/nftables.d/remote/remote_avvaldesk.nft"
+include "/etc/nftables.d/remote/remote_anyviewer.nft"
+include "/etc/nftables.d/remote/remote_ammyyadmin.nft"
+include "/etc/nftables.d/remote/remote_anydesk.nft"
+
+define blocklist = {
+        $windscribe,
+        $actmobile,
+        $proton,
+        $vpngate,
+        $psiphon,
+        $rusvpn,
+        $dwservice,
+        $tor,
+        $torbridges,
+        $urbanvpn,
+        $teamviewer,
+        $rustdesk,
+        $avvaldesk,
+        $anyviewer,
+        $ammyyadmin,
+        $anydesk,
+        $browsec,
+        $holavpn,
+        $freevpn,
+        # Miscellaneous ranges/IPs
+        23.133.216.0/24,  #playit.gg
+        147.185.221.0/24, #playit.gg
+        198.22.204.0/23,  #playit.gg
+        209.25.140.0/22,  #playit.gg
+        74.63.227.196,    #QuickBooks Demo RDP
+        185.83.70.162,    #Touch VPN
+        199.229.252.121,  #Liberty Demo RDP
+        78.46.201.54,     #Chedot Browser Proxy
+        45.128.232.104,   #Embrace VPN
+        150.241.122.36,   #Embrace VPN
+        89.110.92.143,    #Embrace VPN
+        213.218.238.191,  #DEEPRISM VPN
+        51.77.48.40,      #DEEPRISM VPN
+        45.148.122.235,   #DEEPRISM VPN
+	110.41.156.114,   #Jego VPN
+	47.106.228.226,   #Jego VPN
+	212.50.250.130,   #Jego VPN
+	223.5.5.5,        #Alibaba Cloud DoH
+	223.6.6.6,	  #Alibaba Cloud DoH
+	198.244.214.134,  #Internxt VPN
+	106.52.68.22,     #VeeeVPN
+	91.240.86.200,    #LiteManager
+	199.247.27.41,	  #Mining pool: donate.v2.xmrig.com
+	178.128.242.134,  #Mining pool: donate.v2.xmrig.com
+}

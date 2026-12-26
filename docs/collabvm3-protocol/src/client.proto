@@ -1,0 +1,67 @@
+//! Declares "ClientMessage", the super-message the client sends to the server.
+edition = "2023";
+package collabvm.protocol;
+option csharp_namespace = "CollabVM.Protocol";
+
+import "admin.proto";
+import "vote.proto";
+import "remoting.proto";
+
+message ClientMessage {
+	message ClientHello {
+		/// The protocol version of the client.
+		uint32 protocol_version_major = 1;
+		uint32 protocol_version_minor = 2;
+		// The username requested by the client. The server is not required to honor this request.
+		string username = 3;
+		// Desired display format
+		remoting.DisplayFormat display_format = 4;
+	}
+	
+	message TurnRequest {
+		/// Set to true if the user wants to end their turn early,
+		/// or exit the turn queue.
+		bool forfeit_turn = 1;
+	}
+
+	message StartVote {
+		vote.VoteKind vote_kind = 1;
+	}
+
+	message Vote {
+		/// The vote to vote for
+		vote.VoteKind vote_kind = 1;
+
+		/// The choice you are voting on. True for yes, false for no.
+		bool choice = 2;
+	}
+	
+	message SendChat {
+		string message = 1;
+	}
+
+	/// Requests a screenshot.
+	message RequestScreenshot {}
+	/// Keepalive message.
+	message Keepalive {}
+
+	oneof Union {
+		ClientHello hello = 1;
+
+		/// A remoting message.
+		remoting.RemotingClientMessage remoting_message = 2;
+
+		admin.AdminClientMessage admin_message = 3;
+
+		// general cvm stuff
+		TurnRequest turn = 4;
+		SendChat chat = 5;
+
+		// vote
+		StartVote start_vote = 6;
+		Vote vote = 7;
+
+		RequestScreenshot request_screenshot = 8;
+		Keepalive keepalive = 9;
+	}
+}

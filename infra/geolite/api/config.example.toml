@@ -1,0 +1,16 @@
+[http]
+# Be careful listening on a public interface; this API is unauthenticated
+host = "127.0.0.1"
+port = 8518
+
+[geolite]
+# Directory to store GeoLite2 database files in
+directory = "./geolite2/"
+# usually should not be changed
+# GeoLite2-City includes everything in GeoLite2-Country
+databases = ["GeoLite2-City", "GeoLite2-ASN"]
+# Check for and download database updates every x minutes
+updateIntervalMinutes = 30
+# https://www.maxmind.com/en/accounts/current/license-key
+maxmindAccountId = ""
+maxmindLicenseKey = ""

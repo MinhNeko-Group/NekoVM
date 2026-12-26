@@ -1,0 +1,36 @@
+[[collabvm]]
+authEnabled = false
+
+[[vm]]
+id = "vm1"
+name = "Windows 7"
+description = "Classic!"
+owner = "CollabVM"
+vncEndpoint = "127.0.0.1:5900"
+audioEnabled = true
+hypervisor = "qemu"
+qemuPath = "qemu-system-x86_64"
+qemuArgs = [
+  "-M q35,usb=on,acpi=on,hpet=off",
+  "-m", "4G",
+  "-cpu", "host,hv_relaxed,hv_frequencies,hv_vpindex,hv_ipi,hv_tlbflush,hv_spinlocks=0x1fff,hv_synic,hv_runtime,hv_time,hv_stimer,hv_vapic",
+  "-smp", "cores=2",
+  "-accel", "kvm",
+  "-drive", "file=testvm/testvm.qcow2",
+  "-device", "usb-tablet",
+  "-device", "VGA,vgamem_mb=128",
+  "-nic", "user,model=e1000",
+  "-device", "intel-hda",
+  "-device", "hda-duplex,audiodev=vm1.audio",
+  "-snapshot"
+]
+
+[[vm]]
+id = "vm2"
+name = "Debian Forky"
+description = "Forkies!"
+owner = "CollabVM"
+vncEndpoint = "127.0.0.1:5901"
+hypervisor = "qemu"
+qemuPath = "qemu-system-x86_64"
+qemuArgs = ["-m 128"]

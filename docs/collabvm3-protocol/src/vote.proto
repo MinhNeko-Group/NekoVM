@@ -1,0 +1,70 @@
+edition = "2023";
+package collabvm.protocol.vote;
+option csharp_namespace = "CollabVM.Protocol.Vote";
+
+/// The kind of a vote.
+enum VoteKind {
+	/// A vote to reset the VM.
+	VOTE_RESET = 0;
+
+	/// A user-defined (in plugins or such) vote.
+	/// This is reasonably far away from any internally defined votes
+	/// so that we don't accidentally run into it. Any value from 1000 onwards
+	/// is treated as a user-defined vote.
+	VOTE_USER_START = 1000;
+}
+
+enum VoteStartFailure {
+	/// An ongoing vote is in progress.
+	VOTE_IN_PROGRESS = 0;
+
+	/// You are muted, and thus cannot start a vote.
+	CURRENTLY_MUTED = 1;
+
+	/// A vote was held too recently.
+	VOTE_COOLDOWN = 2;
+
+	/// This VM does not support voting.
+	VM_VOTES_DISABLED = 3;
+}
+
+message Tally {
+	repeated string yesVotes = 1;
+	repeated string noVotes = 2;
+}
+
+/// Sent only once to all connected users on the start of a vote (and additionally new users) to indicate the possible choices for a ongoing vote.
+/// Multiple votes are currently not allowed; but could be at some point.
+message VoteInformation {
+	/// The kind of the vote.
+	VoteKind kind = 1;
+
+	/// The time until the vote ends.
+	uint32 time_left = 2;
+
+	/// The user who started the vote.
+	string started_by = 3;
+
+	/// Current tally for the vote.
+	Tally tally = 4;
+}
+
+/// Sent to update the current tally
+message VoteTally {
+	/// The kind of the vote.
+	VoteKind kind = 1;
+	/// Current tally for the vote.
+	Tally tally = 2;
+}
+
+/// Sent to indicate a vote has ended
+message VoteEnded {
+	/// The kind of the vote.
+	VoteKind kind = 1;
+
+	/// The choice which won. True for yes, false for no.
+	bool choice = 2;
+
+	/// Final tally
+	Tally tally = 3;
+}
